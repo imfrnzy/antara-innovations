@@ -1,0 +1,48 @@
+/* Home has its own character: warm, light, circular. Solutions stays dark and searching. Words are unchanged. */
+#hero{--glow:232,147,12;--far:14,110,92;--near:200,100,0;background:#F7F0E4}
+:root[data-theme="dark"] #hero{--glow:255,176,58;--far:94,211,174;--near:255,176,58;background:#17110F}
+#hero.hero::after{display:none}
+#orbit,.ring-cv{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+#hero .h1 em{background:linear-gradient(100deg,#8F4700,#B5530A 55%,#9C3D1E);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="dark"] #hero .h1 em{background-image:linear-gradient(100deg,#FFB03A,#FFD99A 55%,#FF9457)}
+
+/* four doors as four wide lines that open up, not four cards */
+#doors.sec,#awaken.sec{padding:clamp(56px,6vw,88px) 0!important}
+#doors .sec-head{margin-bottom:34px}
+#doors .h2,#awaken .h2,#results .h2{font-size:clamp(30px,3.4vw,46px);max-width:none}
+#doors .h2 em,#results .h2 em,#awaken .h2 em{display:block}
+#doorGrid.doors{display:block;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;overflow:visible}
+#doorGrid .door{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) 210px 80px;grid-template-areas:"k p f g" "h p f g";column-gap:36px;row-gap:6px;align-items:center;border:0;border-top:1px solid var(--line);padding:26px 28px;background:none;transition:background .35s,padding .35s var(--ease),opacity .6s}
+#doorGrid .door .k{grid-area:k;align-self:end}
+#doorGrid .door h3{grid-area:h;align-self:start;margin:0;font-size:clamp(34px,4.4vw,64px);transition:translate .35s var(--ease)}
+#doorGrid .door p{grid-area:p;margin:0}
+#doorGrid .door>div{grid-area:f;margin:0;padding:0;width:100%;transition:scale .35s var(--ease)}
+#doorGrid .door .go{grid-area:g;justify-self:end;margin:0}
+#doorGrid .door:hover,#doorGrid .door:focus-visible{--ink:#F7F0E4;--ink2:#D9CFC0;--mute:#B7A994;--line:rgba(247,240,228,.3);--acc:#FFB03A;--acc-t:#FFB03A;--acc-soft:transparent;--card:transparent;background:#1B1411;color:var(--ink);padding-top:44px;padding-bottom:44px}
+#doorGrid .door:hover h3{color:#FFB03A;translate:8px 0}
+#doorGrid .door:hover>div{scale:1.12}
+
+/* newsletter and results: space and two strong colours, no boxes */
+#awaken.sec{border-top:0}
+#awaken .chart .m{stroke:#0E6E5C;stroke-width:4}#awaken .chart .tm{fill:#0E6E5C}
+#awaken .chart .hu{stroke-width:7}
+:root[data-theme="dark"] #awaken .chart .m{stroke:#5ED3AE}:root[data-theme="dark"] #awaken .chart .tm{fill:#5ED3AE}
+#results .nums b{color:var(--acc-t)}
+
+/* closing call, with the same circles as the top */
+#main>.end{--glow:232,147,12;--far:14,110,92;--near:200,100,0;position:relative;isolation:isolate;overflow:hidden;text-align:center;background:#F7F0E4;border:0}
+:root[data-theme="dark"] #main>.end{--glow:255,176,58;--far:94,211,174;--near:255,176,58;background:#17110F}
+#main>.end .h2{margin-left:auto;margin-right:auto}
+#main>.end .row{justify-content:center}
+
+@media(max-width:1020px){
+  #doorGrid .door{grid-template-columns:minmax(0,1fr) 130px;grid-template-areas:"k k" "h f" "p p" "g g";column-gap:16px}
+  #doorGrid .door .go{justify-self:start;margin-top:8px}
+}
+@media(max-width:820px){
+  #hero.hero{padding-bottom:250px}
+  #doorGrid .door,#doorGrid .door:hover{padding:20px 4px}
+  #doorGrid .door:hover{padding-left:16px;padding-right:16px}
+  #doorGrid .door p{font-size:15px}
+}
+@media(min-width:961px){#awaken .why{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}#awaken .h2{text-wrap:wrap}}
