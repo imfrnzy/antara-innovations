@@ -25,6 +25,84 @@
 @media(min-width:821px){.agents{grid-template-columns:repeat(2,1fr)}.ag:nth-child(2n){border-right:0}.ag:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(min-width:1100px){.agents{grid-template-columns:repeat(4,1fr)}.ag:nth-child(2n){border-right:1px solid var(--line)}.ag:last-child{border-right:0}.ag:nth-child(-n+2){border-bottom:0}.ag{padding:28px 22px}.ag h3{font-size:34px}}
 </style>
+<style>
+/* Solutions page new look */
+#hero,#gates,#instruments,.end{--paper:#06100E;--paper2:#0E1D19;--card:#0F201C;--ink:#EEF4F1;--ink2:#B9CCC5;--mute:#8AA49B;--line:rgba(238,244,241,.16);--line2:rgba(238,244,241,.08);--acc:#FFB03A;--acc-t:#FFB03A;--acc-soft:rgba(255,176,58,.10);--on:#EEF4F1;--onfg:#06100E;color:var(--ink);background:var(--paper)}
+.hd:not(.on){color:#EEF4F1}
+.hd:not(.on) .mark .ring{stroke:#EEF4F1}.hd:not(.on) .mark .mA{fill:#EEF4F1}.hd:not(.on) .brand small{color:#8AA49B}.hd:not(.on) .burger{color:#EEF4F1;border-color:#ffffff40}
+@media(min-width:821px){.hd:not(.on){--ink:#EEF4F1;--ink2:#C9D8D2;--line:#ffffff33;--on:#EEF4F1;--onfg:#06100E}.hd:not(.on) .tg:hover{background:#ffffff1a}}
+.bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#E8930C,#FFD58A);z-index:60}
+
+/* hero */
+#hero.hero.page{min-height:100svh}
+#hero::before{content:"";position:absolute;width:70vw;height:70vw;right:-22vw;top:-24vw;background:radial-gradient(closest-side,#1d6b5855,transparent);z-index:-3}
+#torch{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#hero .h1{font-size:clamp(44px,6.8vw,102px);line-height:.98}
+#hero .h1 em{background:linear-gradient(100deg,#FFB03A 20%,#FFE2AE 45%,#E8930C 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite alternate}
+#hero .hand{color:inherit}#hero .hand svg{display:none}
+#hero .h1 em .hand{padding-right:.08em}
+@keyframes shine{to{background-position:100% 0}}
+#hero .btn.solid{background:#FFB03A;border-color:#FFB03A;color:#06100E;box-shadow:0 0 44px -8px #FFB03A99}
+#hero .btn.solid:hover{background:#fff;border-color:#fff}
+
+/* headings */
+#problem .sec-head,#agents .sec-head,#why-antara .sec-head{justify-items:center;text-align:center}
+#problem .h2,#agents .h2,#why-antara .h2,#instruments .h2{font-size:clamp(34px,5.4vw,76px)}
+
+/* problem cloud */
+#problem{overflow:hidden}
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 18px;max-width:1080px;margin:0 auto}
+.cloud li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:13px 24px;font:500 16px/1.3 var(--fb);color:var(--ink2);box-shadow:0 18px 34px -24px #0009;animation:drift 7s ease-in-out infinite;transition:scale .25s,background .25s,color .25s}
+.cloud li:hover{scale:1.07;background:#FFB03A;color:#06100E}
+.cloud li:nth-child(3n){animation-duration:9s;animation-delay:-3s}.cloud li:nth-child(3n+1){animation-delay:-5s}
+.cloud li.m{font:500 22px/1.3 var(--fh);color:var(--ink);padding:16px 30px}
+.cloud li.l{font:500 clamp(22px,3vw,36px)/1.2 var(--fh);letter-spacing:-.02em;background:var(--on);color:var(--onfg);padding:22px 36px}
+.cloud li.a{background:linear-gradient(120deg,#FFC561,#E8930C);border-color:transparent;color:#0B1714}
+@keyframes drift{50%{transform:translateY(-9px)}}
+
+/* four blocks */
+#agents .agents{border:0;background:none;gap:18px;overflow:visible}
+#agents .ag{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:0 30px 60px -44px #000a}
+#agents .ag::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,-30%),#FFB03A2e,transparent 65%);opacity:0;transition:opacity .3s}
+#agents .ag::after{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,#E8930C,#FFD58A);transform:scaleX(.18);transform-origin:0;transition:transform .5s var(--ease)}
+#agents .ag:hover{transform:translateY(-10px);background:var(--card)}
+#agents .ag:hover::before{opacity:1}#agents .ag:hover::after{transform:scaleX(1)}
+.js #agents .ag.rv.in:hover{transform:translateY(-10px);transition-delay:0ms}
+
+/* method band */
+#gates{background:radial-gradient(70% 45% at 75% 35%,#15443866,transparent),var(--paper)}
+#gates .h2{color:var(--ink)}
+
+/* cases */
+#cases{padding-top:clamp(72px,10vw,132px)!important}
+#cases .wrap>*{position:relative}
+#cases .wrap{background:linear-gradient(130deg,#FFC561,#E8930C);border-radius:32px;padding-top:clamp(36px,6vw,76px);padding-bottom:clamp(36px,6vw,76px);color:#0B1714;max-width:calc(var(--max) - var(--gut)*2)}
+@media(max-width:1200px){#cases .wrap{margin:0 var(--gut);padding-left:24px;padding-right:24px}}
+#cases .eyebrow,#cases .h2,#cases .h2 em,#cases .lede{color:#0B1714}
+#cases .btn.solid{background:#06100E;border-color:#06100E;color:#fff}
+
+/* comparison */
+#why-antara .cmp{border:0;display:grid;gap:12px}
+#why-antara .row{border:1px solid var(--line);border-radius:18px;padding:22px 26px;background:var(--card);align-items:center}
+#why-antara .row.h{background:none;border:0;padding-top:0;padding-bottom:0}
+#why-antara .row .a{border-left:3px solid var(--acc);padding-left:18px;font-weight:600}
+
+/* free tools */
+#instruments{padding-top:clamp(72px,10vw,132px)!important}
+#instruments .ins a{padding-left:14px;padding-right:14px;border-radius:14px}
+#instruments .ins a:hover{padding-left:30px;background:linear-gradient(90deg,#FFB03A22,transparent)}
+#instruments .ins a:hover .nm{color:#FFB03A}
+
+/* end */
+.end{position:relative;overflow:hidden;text-align:center}
+.end .h2{margin-left:auto;margin-right:auto}.end .row{justify-content:center}
+.end::before{content:"";position:absolute;left:50%;bottom:-60vw;width:120vw;height:90vw;translate:-50% 0;background:radial-gradient(closest-side,#FFB03A38,transparent);pointer-events:none}
+.end .wrap{position:relative}
+.end .btn.solid{background:#FFB03A;border-color:#FFB03A;color:#06100E}
+
+@media(max-width:620px){.cloud{gap:10px}.cloud li,.cloud li.m{font-size:15px;padding:10px 16px}.cloud li.l{font-size:19px;padding:14px 20px}#why-antara .row{padding:18px}}
+@media(prefers-reduced-motion:reduce){.cloud li,#hero .h1 em{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +127,7 @@
 <main id="main">
 
 <section class="hero page" id="hero">
-  <canvas class="cv" id="gcv" aria-hidden="true"></canvas>
+  <canvas id="torch" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow">Solutions &middot; compliance, governance, consulting</p>
     <h1 class="h1" id="h1" style="max-width:11em">
@@ -65,19 +143,32 @@
   </div>
 </section>
 
-<section class="sec" id="problem" style="padding-top:clamp(40px,6vw,80px)">
+<section class="sec" id="problem">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow rv">What is happening right now</p>
-      <h2 class="h2 rv">Four sentences we hear <em>in almost every first meeting.</em></h2>
-      <p class="lede rv">Composites from conversations, not quotes from named clients. If one of them sounds like your week, you are not behind. You are normal.</p>
+      <h2 class="h2 rv">Which of these <em>sound like your week?</em></h2>
     </div>
-    <div class="prob">
-      <article class="pb rv"><i>01</i><q>Half the team uses some AI tool. I could not give you a list.</q><p>Browser extensions, free chatbots, note-takers on personal accounts. It arrived one convenient shortcut at a time, and nobody decided it.</p><span class="to">Soundings looks for it</span></article>
-      <article class="pb rv" style="--d:80ms"><i>02</i><q>We gave an agent access to make life easier. What can it actually do?</q><p>Most agents get set up for what they should do. Very few get tested for what they could do on a bad day.</p><span class="to">Sentinel tests it</span></article>
-      <article class="pb rv" style="--d:160ms"><i>03</i><q>If the regulator asks who is accountable for this, who do I name?</q><p>Under SM&amp;CR and FINMA, a shrug is not an answer. Somebody has to own each use of AI, by name.</p><span class="to">Keel assigns it</span></article>
-      <article class="pb rv" style="--d:240ms"><i>04</i><q>The AI got it wrong and my team did not notice.</q><p>This is the one people go quiet about. The tool is rarely the whole problem. Tired, busy people trust a confident answer.</p><span class="to">The free instruments test this</span></article>
-    </div>
+    <ul class="cloud rv">
+      <li>Pilots never go live.</li>
+      <li class="m">Who's using what AI?</li>
+      <li>Marking eats our evenings.</li>
+      <li class="m">What is AI costing us?</li>
+      <li>One fault. A flood of alarms.</li>
+      <li class="l">Could we defend this to the regulator?</li>
+      <li>Client data in free AI tools.</li>
+      <li class="m a">Is my job next?</li>
+      <li>Why did we refuse this one?</li>
+      <li class="m">Our AI can be tricked.</li>
+      <li class="l a">Am I learning, or just submitting?</li>
+      <li>Who pasted our logs into AI?</li>
+      <li class="m">A fake voice. We paid.</li>
+      <li>Every class, a new AI rule.</li>
+      <li class="l">Is all this AI earning anything?</li>
+      <li>Suppliers added AI. Who knew?</li>
+      <li class="m">Who owns it?</li>
+    </ul>
+    <p class="lede rv" style="margin:44px auto 0;text-align:center">Our tools answer some of these. The rest we work through with you.</p>
   </div>
 </section>
 
@@ -206,7 +297,7 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow rv">Real-life cases</p>
-      <h2 class="h2 rv">Successful engagements at large global firms.</em></h2>
+      <h2 class="h2 rv">Successful engagements <em>at large global firms.</em></h2>
     </div>
     <p class="rv" style="margin-top:8px"><a class="btn solid" href="../use-cases/">Read the real-life cases <span class="ar">&rarr;</span></a></p>
   </div>
@@ -287,5 +378,39 @@
 </footer>
 <script src="../assets/a3.js"></script>
 <script src="../assets/a3b.js"></script>
+<script>
+/* Solutions page only: progress bar, card spotlight, and the hero "torch" that finds hidden AI. */
+(function(){
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=document.createElement('div');bar.className='bar';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+function prog(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
+addEventListener('scroll',prog,{passive:true});prog();
+[].forEach.call(document.querySelectorAll('#agents .ag'),function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+
+var cv=document.getElementById('torch');if(!cv)return;
+var host=cv.parentNode,x=cv.getContext('2d'),W=0,H=0,P=[],tx=0,ty=0,lx=0,ly=0,last=-1e9,raf=0,on=false;
+var names=['meeting note-taker','free chatbot','browser add-on','unlisted agent','personal account','auto-reply bot','coding helper','shared login'];
+function size(){var d=Math.min(devicePixelRatio||1,2);W=host.clientWidth;H=host.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+  P=[];var n=Math.min(90,Math.round(W*H/13000));for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,n:i%5===0?names[(i/5)%names.length]:''});
+  lx=tx=W*.76;ly=ty=H*.45}
+host.addEventListener('pointermove',function(e){var r=host.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;last=performance.now()});
+function frame(t){
+  if(t-last>2500){tx=W*(W<800?.5:.74)+Math.cos(t/2300)*W*(W<800?.34:.18);ty=H*(W<800?.72:.48)+Math.sin(t/1700)*H*.22}
+  lx+=(tx-lx)*.07;ly+=(ty-ly)*.07;var R=Math.max(150,Math.min(W,H)*.3);
+  x.clearRect(0,0,W,H);
+  var g=x.createRadialGradient(lx,ly,0,lx,ly,R);g.addColorStop(0,'rgba(255,176,58,.20)');g.addColorStop(1,'rgba(255,176,58,0)');x.fillStyle=g;x.fillRect(lx-R,ly-R,R*2,R*2);
+  var lit=[];
+  P.forEach(function(p){p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;var k=Math.max(0,1-Math.hypot(p.x-lx,p.y-ly)/R);if(k>0)lit.push([p,k]);
+    x.fillStyle=k>0?'rgba(255,190,90,'+(.3+k*.7)+')':'rgba(238,244,241,.20)';x.beginPath();x.arc(p.x,p.y,1.6+k*3,0,7);x.fill()});
+  lit.forEach(function(a,i){for(var j=i+1;j<lit.length;j++){var b=lit[j],d=Math.hypot(a[0].x-b[0].x,a[0].y-b[0].y);if(d<130){x.strokeStyle='rgba(255,176,58,'+(Math.min(a[1],b[1])*.7)+')';x.beginPath();x.moveTo(a[0].x,a[0].y);x.lineTo(b[0].x,b[0].y);x.stroke()}}
+    if(a[0].n&&a[1]>.3){x.font='500 12px "DM Mono",monospace';x.fillStyle='rgba(255,226,174,'+Math.min(1,(a[1]-.3)*2)+')';var tw=x.measureText(a[0].n).width;x.fillText(a[0].n,a[0].x+11+tw>W-8?a[0].x-11-tw:a[0].x+11,a[0].y+4)}});
+  if(on&&!still)raf=requestAnimationFrame(frame)}
+function go(){if(on)return;on=true;raf=requestAnimationFrame(frame)}
+function stop(){on=false;cancelAnimationFrame(raf)}
+size();go();
+var w=W;addEventListener('resize',function(){if(host.clientWidth===w)return;w=host.clientWidth;size();stop();go()});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){e[0].isIntersecting?go():stop()}).observe(host);
+})();
+</script>
 </body>
 </html>
