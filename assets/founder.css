@@ -148,3 +148,6 @@
 
 @media(max-width:700px){.trio.t4{grid-template-columns:1fr}}
 #territory .eyebrow,#perspective .eyebrow{margin-bottom:16px}
+
+.wk:nth-child(5) .cv2::after{display:none}
+.wk:nth-child(5) .cv2 img{object-position:top}
