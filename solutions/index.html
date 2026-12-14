@@ -70,12 +70,6 @@
 #cases .sec-head{margin:0!important}
 @media(max-width:1200px){#cases .wrap{margin:0 var(--gut);padding-left:24px;padding-right:24px}}
 
-/* comparison */
-#why-antara .cmp{border:0;display:grid;gap:12px}
-#why-antara .row{border:1px solid var(--line);border-radius:18px;padding:22px 26px;background:var(--card);align-items:center}
-#why-antara .row.h{background:none;border:0;padding-top:0;padding-bottom:0}
-#why-antara .row .a{border-left:3px solid var(--acc);padding-left:18px;font-weight:600}
-
 /* free tools */
 #instruments .ins a{padding-left:14px;padding-right:14px;border-radius:14px}
 #instruments .ins a:hover{padding-left:30px;background:linear-gradient(90deg,#FFB03A22,transparent)}
@@ -91,7 +85,6 @@
 /* short page */
 #agents,#method,#why-antara,#instruments,#cases,.end{padding-top:44px!important;padding-bottom:44px!important}
 .sec-head{margin-bottom:22px!important;gap:8px!important}
-#why-antara .cmp{gap:8px}#why-antara .row{padding:12px 18px}
 @media(max-width:1020px){.six{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){
   #hero.hero.page{padding-bottom:230px}#torch{top:auto;bottom:0;height:230px}#hero .facts{display:none}
@@ -99,13 +92,62 @@
   #agents .ag{flex:0 0 78%;scroll-snap-align:start;padding:18px}#agents .ag .fig{display:block;max-height:130px;margin:8px auto 0}
   #agents .ag:hover,.js #agents .ag.rv.in:hover{transform:none}
   .six{grid-template-columns:1fr 1fr}.six li{padding:11px}.six span{display:none}
-  #why-antara .cmp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-  #why-antara .row{flex:0 0 82%;scroll-snap-align:start;align-content:start}#why-antara .row.h{display:none}
   #instruments .ins{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0}
   #instruments .ins a,#instruments .ins a:hover{display:block;padding:14px;border:1px solid var(--line);border-radius:14px}
   #instruments .ds{display:block;font-size:0;margin-top:6px}#instruments .ds b{display:block;font-size:13px}#instruments .gl2{display:none}
 }
 @media(prefers-reduced-motion:reduce){#hero .h1 em{animation:none}}
+
+/* lower half: moves with the mouse or finger */
+#method,.end{position:relative;isolation:isolate;overflow:hidden}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.six li{cursor:pointer;position:relative;overflow:hidden;transition:translate .25s,border-color .25s,background .25s}
+.six li.on{translate:0 -6px;border-color:#FFB03A;background:#1a2f27}
+.six li.on::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:#FFB03A}
+.ex{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:18px 22px;background:var(--card);display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:center}
+.ex-h{grid-column:1/-1;font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--acc-t)}
+#exS{font:500 13px var(--fm);border:1px solid #FFB03A;color:#FFB03A;border-radius:99px;padding:6px 14px;min-width:104px;text-align:center}
+#exS.ok{border-color:#5ED3AE;color:#5ED3AE}
+#exT{font-size:17px;line-height:1.45;color:var(--ink);min-height:2.9em;display:flex;align-items:center}
+.js #agents .ag.rv.in.tilt{transform:perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-8px);transition:transform .12s;transition-delay:0ms}
+#agents .fig{transition:transform .35s var(--ease)}
+#agents .ag.tilt .fig{transform:translate(var(--dx),var(--dy)) scale(1.16)}
+#agents .ag.near .fig{transform:scale(1.14)}
+#agents .ag.tilt::before{opacity:1}#agents .ag.tilt::after{transform:scaleX(1)}
+
+/* comparison you can tap */
+.vq{display:none;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.vs.live .vq{display:flex}
+.vq button{font:600 14px var(--fb);color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 18px;cursor:pointer}
+.vq button[aria-pressed="true"]{background:#06100E;color:#FFD58A;border-color:#FFB03A}
+.vp{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:920px;margin:0 auto 26px}
+.vs.live .vp{display:none;margin-bottom:0}.vs.live .vp.on{display:grid}
+.vp h3{grid-column:1/-1;text-align:center;font:500 clamp(20px,2.2vw,28px)/1.25 var(--fh)}
+.side{border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--card);text-align:center}
+.side.us{background:#0B1C17;border:2px solid #FFB03A;color:#EEF4F1}
+.who{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.us .who{color:#FFB03A}
+.side svg{display:block;width:100%;max-width:300px;height:auto;margin:12px auto;--sk:var(--ink2);fill:none}
+.us svg{--sk:#EEF4F1}
+.side p{font-size:15.5px;line-height:1.45}.us p{font-weight:600}
+.side .ln,.side .gd{stroke:var(--sk);stroke-width:1.6;fill:none;stroke-linecap:round}
+.side .gd{stroke:#FFB03A;stroke-width:2}
+.side .mf{fill:var(--sk);opacity:.35}.side .gf{fill:#FFB03A}
+.side .vt{fill:var(--sk);stroke:none;font:500 12px var(--fm)}.side .vgd{fill:#FFB03A}
+.side .vbig{fill:var(--sk);stroke:none;font:600 44px var(--fh)}.side .dk{fill:#06100E;stroke:none;font:700 14px var(--fb)}
+.side .fade{opacity:.28}.side rect.fade{fill:var(--sk);stroke:none}
+.vp.on .pop{animation:pop .5s var(--d,0ms) both}
+.vp.on .vdr{stroke-dasharray:1;animation:dr .7s var(--d,0ms) both}
+.vp.on .slow{animation:pop .4s var(--d,0ms) both}
+@keyframes pop{from{opacity:0;translate:0 8px}}
+@keyframes dr{from{stroke-dashoffset:1;opacity:0}20%{opacity:1}to{stroke-dashoffset:0}}
+@media(max-width:820px){
+  .vq{gap:6px}.vq button{font-size:13px;padding:9px 13px}
+  .vp{grid-template-columns:1fr;gap:10px}
+  .side{padding:14px}.side svg{max-width:220px;margin:6px auto}.side p{font-size:14.5px}
+  .ex{grid-template-columns:1fr;justify-items:start;padding:14px}#exT{font-size:15px;min-height:4.4em}
+}
+@media(prefers-reduced-motion:reduce){.vp.on *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -231,13 +273,18 @@
       <h2 class="h2">Every AI action passes <em>six questions.</em></h2>
     </div>
     <ol class="six">
-      <li><b>01</b><strong>Identity</strong><span>Who is acting?</span></li>
-      <li><b>02</b><strong>Authority</strong><span>What may it do?</span></li>
-      <li><b>03</b><strong>Context</strong><span>What does it use?</span></li>
-      <li><b>04</b><strong>Action</strong><span>What can it cause?</span></li>
-      <li><b>05</b><strong>Evidence</strong><span>Can we reconstruct it?</span></li>
-      <li><b>06</b><strong>Adaptation</strong><span>What should change?</span></li>
+      <li tabindex="0"><b>01</b><strong>Identity</strong><span>Who is acting?</span></li>
+      <li tabindex="0"><b>02</b><strong>Authority</strong><span>What may it do?</span></li>
+      <li tabindex="0"><b>03</b><strong>Context</strong><span>What does it use?</span></li>
+      <li tabindex="0"><b>04</b><strong>Action</strong><span>What can it cause?</span></li>
+      <li tabindex="0"><b>05</b><strong>Evidence</strong><span>Can we reconstruct it?</span></li>
+      <li tabindex="0"><b>06</b><strong>Adaptation</strong><span>What should change?</span></li>
     </ol>
+    <div class="ex" aria-live="polite">
+      <p class="ex-h">Example: an AI agent wants to pay a &pound;2,400 refund</p>
+      <b id="exS">Flag</b>
+      <p id="exT">claims-agent-07, running on a shared login. Nobody can say which person started it.</p>
+    </div>
   </div>
 </section>
 
@@ -254,16 +301,63 @@
 <section class="sec" id="why-antara">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow rv">Antara and the alternatives</p>
-      <h2 class="h2 rv">Most AI tools watch the technology. <em>We answer the questions a board asks.</em></h2>
+      <p class="eyebrow rv">Antara compared with software</p>
+      <h2 class="h2 rv">Why not just buy <em>AI governance software?</em></h2>
+      <p class="lede rv">Software gives you a screen to look at. Here is what changes when you work with us. Tap each one.</p>
     </div>
-    <div class="cmp">
-      <div class="row h"><span>The question</span><span>Antara</span><span>Most platforms</span></div>
-      <div class="row rv"><div class="q">Who answers for each AI use?</div><div class="a">A named accountable person for every use, mapped to SM&amp;CR and FINMA.</div><div class="t">A dashboard of tools with a risk score.</div></div>
-      <div class="row rv"><div class="q">Do your people catch the failures?</div><div class="a">A measured judgement test: accuracy and confidence when the AI gets it wrong.</div><div class="t">Tests the model. Never the people.</div></div>
-      <div class="row rv"><div class="q">How long to a first result?</div><div class="a">Two weeks. Nothing to install, no integration project.</div><div class="t">Months of integration and a licence.</div></div>
-      <div class="row rv"><div class="q">Whose rules come first?</div><div class="a">UK and Swiss: SM&amp;CR, Consumer Duty, FINMA.</div><div class="t">Built around the EU AI Act, NIST and ISO.</div></div>
-      <div class="row rv"><div class="q">Can you trust the advice?</div><div class="a">We have no platform of our own to sell.</div><div class="t">Recommends its own product.</div></div>
+    <div class="vs" id="vs">
+      <div class="vq">
+        <button type="button">Who owns it</button>
+        <button type="button">Your staff</button>
+        <button type="button">Getting started</button>
+        <button type="button">Rules</button>
+        <button type="button">Advice</button>
+      </div>
+      <article class="vp">
+        <h3>Who is responsible when AI goes wrong?</h3>
+        <div class="side them"><span class="who">If you buy software</span>
+          <svg viewBox="0 0 240 110" aria-hidden="true"><rect class="ln pop" style="--d:0ms" x="40" y="10" width="110" height="22" rx="6"/><rect class="mf pop" style="--d:300ms" x="48" y="18" width="70" height="6" rx="3"/><rect class="ln pop" style="--d:120ms" x="40" y="42" width="110" height="22" rx="6"/><rect class="mf pop" style="--d:420ms" x="48" y="50" width="40" height="6" rx="3"/><rect class="ln pop" style="--d:240ms" x="40" y="74" width="110" height="22" rx="6"/><rect class="mf pop" style="--d:540ms" x="48" y="82" width="88" height="6" rx="3"/><text class="vbig pop" x="190" y="66" text-anchor="middle">?</text></svg>
+          <p>You get a list of AI tools with risk scores.</p></div>
+        <div class="side us"><span class="who">If you work with Antara</span>
+          <svg viewBox="0 0 240 110" aria-hidden="true"><g class="gd pop" style="--d:0ms"><circle cx="52" cy="40" r="8"/><path d="M38 64 Q52 44 66 64"/></g><text class="vt vgd" x="52" y="84" text-anchor="middle">named owner</text><path class="gd vdr" style="--d:200ms" pathLength="1" d="M72 50 C 110 50, 110 21, 148 21"/><rect class="gd pop" style="--d:500ms" x="150" y="10" width="60" height="22" rx="6"/><path class="gd vdr" style="--d:800ms" pathLength="1" d="M170 21 l6 6 l12 -12"/><path class="gd vdr" style="--d:400ms" pathLength="1" d="M72 50 C 110 50, 110 55, 148 55"/><rect class="gd pop" style="--d:700ms" x="150" y="44" width="60" height="22" rx="6"/><path class="gd vdr" style="--d:1000ms" pathLength="1" d="M170 55 l6 6 l12 -12"/><path class="gd vdr" style="--d:600ms" pathLength="1" d="M72 50 C 110 50, 110 89, 148 89"/><rect class="gd pop" style="--d:900ms" x="150" y="78" width="60" height="22" rx="6"/><path class="gd vdr" style="--d:1200ms" pathLength="1" d="M170 89 l6 6 l12 -12"/></svg>
+          <p>Every AI use gets a named person who answers for it.</p></div>
+      </article>
+      <article class="vp">
+        <h3>Can your staff spot when AI is wrong?</h3>
+        <div class="side them"><span class="who">If you buy software</span>
+          <svg viewBox="0 0 240 110" aria-hidden="true"><rect class="ln pop" style="--d:0ms" x="24" y="30" width="70" height="44" rx="6"/><text class="vt" x="59" y="57" text-anchor="middle">model</text><path class="ln vdr" style="--d:300ms" pathLength="1" d="M108 52 l8 8 l14 -16"/><g class="ln fade pop" style="--d:500ms"><circle cx="160" cy="44" r="8"/><path d="M146 68 Q160 48 174 68"/></g><g class="ln fade pop" style="--d:600ms"><circle cx="190" cy="44" r="8"/><path d="M176 68 Q190 48 204 68"/></g><g class="ln fade pop" style="--d:700ms"><circle cx="220" cy="44" r="8"/><path d="M206 68 Q220 48 234 68"/></g></svg>
+          <p>It checks the AI model, not your people.</p></div>
+        <div class="side us"><span class="who">If you work with Antara</span>
+          <svg viewBox="0 0 240 110" aria-hidden="true"><rect class="ln pop" style="--d:0ms" x="24" y="30" width="70" height="44" rx="6"/><text class="vt" x="59" y="57" text-anchor="middle">model</text><g class="pop" style="--d:300ms"><circle class="gf" cx="94" cy="30" r="10"/><text class="dk" x="94" y="35" text-anchor="middle">!</text></g><g class="ln pop" style="--d:500ms"><circle cx="158" cy="44" r="8"/><path d="M144 68 Q158 48 172 68"/></g><g class="gd pop" style="--d:600ms"><circle cx="190" cy="44" r="8"/><path d="M176 68 Q190 48 204 68"/></g><g class="ln pop" style="--d:700ms"><circle cx="222" cy="44" r="8"/><path d="M208 68 Q222 48 236 68"/></g><path class="gd vdr" style="--d:900ms" pathLength="1" d="M184 40 C 160 6, 126 6, 106 24"/></svg>
+          <p>We test your people: do they catch it, and how sure are they?</p></div>
+      </article>
+      <article class="vp">
+        <h3>How long before you see something?</h3>
+        <div class="side them"><span class="who">If you buy software</span>
+          <svg viewBox="0 0 240 110" aria-hidden="true"><rect class="mf slow" style="--d:0ms" x="12.0" y="40" width="14" height="28" rx="3"/><rect class="mf slow" style="--d:380ms" x="30.2" y="40" width="14" height="28" rx="3"/><rect class="mf slow" style="--d:760ms" x="48.4" y="40" width="14" height="28" rx="3"/><rect class="mf slow" style="--d:1140ms" x="66.6" y="40" width="14" height="28" rx="3"/><rect class="mf slow" style="--d:1520ms" x="84.8" y="40" width="14" height="28" rx="3"/><rect class="mf slow" style="--d:1900ms" x="103.0" y="40" width="14" height="28" rx="3"/><rect class="mf slow" style="--d:2280ms" x="121.19999999999999" y="40" width="14" height="28" rx="3"/><rect class="mf slow" style="--d:2660ms" x="139.39999999999998" y="40" width="14" height="28" rx="3"/><rect class="mf slow" style="--d:3040ms" x="157.6" y="40" width="14" height="28" rx="3"/><rect class="mf slow" style="--d:3420ms" x="175.79999999999998" y="40" width="14" height="28" rx="3"/><rect class="mf slow" style="--d:3800ms" x="194.0" y="40" width="14" height="28" rx="3"/><rect class="mf slow" style="--d:4180ms" x="212.2" y="40" width="14" height="28" rx="3"/><text class="vt" x="120" y="90" text-anchor="middle">months</text></svg>
+          <p>Set-up can take months, plus a licence.</p></div>
+        <div class="side us"><span class="who">If you work with Antara</span>
+          <svg viewBox="0 0 240 110" aria-hidden="true"><rect class="gf pop" style="--d:100ms" x="12" y="40" width="34" height="28" rx="4"/><rect class="gf pop" style="--d:500ms" x="52" y="40" width="34" height="28" rx="4"/><path class="gd vdr" style="--d:900ms" pathLength="1" d="M98 68 V24 l26 8 l-26 8"/><text class="vt vgd" x="49" y="90" text-anchor="middle">2 weeks</text><rect class="fade" style="--d:0ms" x="104" y="62" width="14" height="6" rx="2"/><rect class="fade" style="--d:0ms" x="126" y="62" width="14" height="6" rx="2"/><rect class="fade" style="--d:0ms" x="148" y="62" width="14" height="6" rx="2"/><rect class="fade" style="--d:0ms" x="170" y="62" width="14" height="6" rx="2"/><rect class="fade" style="--d:0ms" x="192" y="62" width="14" height="6" rx="2"/><rect class="fade" style="--d:0ms" x="214" y="62" width="14" height="6" rx="2"/></svg>
+          <p>First result in two weeks. Nothing to install.</p></div>
+      </article>
+      <article class="vp">
+        <h3>Which rules does it start from?</h3>
+        <div class="side them"><span class="who">If you buy software</span>
+          <svg viewBox="0 0 240 110" aria-hidden="true"><rect class="ln pop" style="--d:0ms" x="70.0" y="8" width="100" height="26" rx="13"/><text class="vt" x="120" y="25" text-anchor="middle">EU AI Act</text><rect class="ln pop" style="--d:200ms" x="50.0" y="42" width="140" height="26" rx="13"/><text class="vt" x="120" y="59" text-anchor="middle">NIST</text><rect class="ln pop" style="--d:400ms" x="70.0" y="76" width="100" height="26" rx="13"/><text class="vt" x="120" y="93" text-anchor="middle">ISO</text></svg>
+          <p>Usually the EU AI Act, NIST and ISO.</p></div>
+        <div class="side us"><span class="who">If you work with Antara</span>
+          <svg viewBox="0 0 240 110" aria-hidden="true"><rect class="gd pop" style="--d:0ms" x="70.0" y="8" width="100" height="26" rx="13"/><text class="vt vgd" x="120" y="25" text-anchor="middle">SM&amp;CR</text><rect class="gd pop" style="--d:200ms" x="50.0" y="42" width="140" height="26" rx="13"/><text class="vt vgd" x="120" y="59" text-anchor="middle">Consumer Duty</text><rect class="gd pop" style="--d:400ms" x="70.0" y="76" width="100" height="26" rx="13"/><text class="vt vgd" x="120" y="93" text-anchor="middle">FINMA</text></svg>
+          <p>UK and Swiss rules: SM&amp;CR, Consumer Duty, FINMA.</p></div>
+      </article>
+      <article class="vp">
+        <h3>Whose side is the advice on?</h3>
+        <div class="side them"><span class="who">If you buy software</span>
+          <svg viewBox="0 0 240 110" aria-hidden="true"><rect class="ln pop" style="--d:0ms" x="14" y="38" width="70" height="34" rx="6"/><text class="vt" x="49" y="59" text-anchor="middle">vendor</text><rect class="ln pop" style="--d:200ms" x="138" y="38" width="96" height="34" rx="6"/><text class="vt" x="186" y="59" text-anchor="middle">its product</text><path class="ln vdr" style="--d:400ms" pathLength="1" d="M84 46 C 110 26, 118 26, 138 46"/><path class="ln vdr" style="--d:800ms" pathLength="1" d="M138 66 C 118 86, 110 86, 84 66"/></svg>
+          <p>The seller recommends its own product.</p></div>
+        <div class="side us"><span class="who">If you work with Antara</span>
+          <svg viewBox="0 0 240 110" aria-hidden="true"><circle class="gf pop" cx="34" cy="55" r="11"/><text class="vt vgd" x="34" y="90" text-anchor="middle">Antara</text><path class="gd vdr" style="--d:200ms" pathLength="1" d="M46 55 C 90 55, 100 21, 138 21"/><rect class="gd pop" style="--d:500ms" x="140" y="10" width="86" height="22" rx="6"/><text class="vt" x="183" y="25" text-anchor="middle">option A</text><path class="gd vdr" style="--d:400ms" pathLength="1" d="M46 55 C 90 55, 100 55, 138 55"/><rect class="gd pop" style="--d:700ms" x="140" y="44" width="86" height="22" rx="6"/><text class="vt" x="183" y="59" text-anchor="middle">option B</text><path class="gd vdr" style="--d:600ms" pathLength="1" d="M46 55 C 90 55, 100 89, 138 89"/><rect class="gd pop" style="--d:900ms" x="140" y="78" width="86" height="22" rx="6"/><text class="vt" x="183" y="93" text-anchor="middle">option C</text></svg>
+          <p>We have no platform of our own to sell.</p></div>
+      </article>
     </div>
   </div>
 </section>
@@ -358,6 +452,76 @@ function stop(){on=false;cancelAnimationFrame(raf)}
 size();go();
 var w=W;addEventListener('resize',function(){if(cv.clientWidth===w)return;w=cv.clientWidth;size();stop();go()});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){e[0].isIntersecting?go():stop()}).observe(host);
+})();
+</script>
+<script>
+/* Lower half only. The top of the page has its own script above and is not touched. */
+(function(){
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $$(q,r){return [].slice.call((r||document).querySelectorAll(q))}
+function seen(el,fn){if('IntersectionObserver' in window)new IntersectionObserver(function(e){fn(e[0].isIntersecting)},{threshold:.15}).observe(el);else fn(true)}
+
+/* dots that gather round the pointer */
+$$('#method,.end').forEach(function(sec){
+  var c=document.createElement('canvas');c.className='sky';c.setAttribute('aria-hidden','true');sec.insertBefore(c,sec.firstChild);
+  var x=c.getContext('2d'),W=0,H=0,P=[],mx=-999,my=-999,on=false,raf=0,left=0;
+  function size(){var d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    P=[];for(var i=0,n=Math.min(70,Math.round(W*H/9000));i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,z:Math.random()})}
+  function at(e){var r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;left=0}
+  sec.addEventListener('pointermove',at);sec.addEventListener('pointerdown',at);
+  sec.addEventListener('pointerleave',function(){left=performance.now()});
+  function frame(t){
+    if(left&&t-left>600){mx=my=-999}
+    x.clearRect(0,0,W,H);
+    P.forEach(function(p){p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;
+      var dx=mx-p.x,dy=my-p.y,k=Math.max(0,1-Math.hypot(dx,dy)/190),px=p.x+dx*k*.35,py=p.y+dy*k*.35;
+      x.fillStyle=k?'rgba(255,190,90,'+(.35+k*.65)+')':'rgba(238,244,241,'+(.12+p.z*.2)+')';x.beginPath();x.arc(px,py,.8+p.z*1.4+k*3.2,0,7);x.fill();
+      if(k){x.strokeStyle='rgba(255,176,58,'+k*.55+')';x.beginPath();x.moveTo(px,py);x.lineTo(mx,my);x.stroke()}});
+    if(on&&!still)raf=requestAnimationFrame(frame)}
+  size();var w=W,h=H;addEventListener('resize',function(){if(c.clientWidth!==w||c.clientHeight!==h){size();w=W;h=H}});
+  seen(sec,function(v){cancelAnimationFrame(raf);on=v;if(v)raf=requestAnimationFrame(frame)})});
+
+/* six questions: hover or tap one; otherwise they play by themselves */
+(function(){
+  var li=$$('.six li'),S=document.getElementById('exS'),T=document.getElementById('exT');if(!li.length||!S)return;
+  var D=[['Flag','claims-agent-07, running on a shared login. Nobody can say which person started it.'],
+    ['Held','It may draft refunds up to \u00a3500. This one is \u00a32,400, so it waits for approval.'],
+    ['Flag','Customer notes and three internal files. One of the sources has no recorded owner.'],
+    ['Approved','A payment that cannot be recalled. The named owner for claims reviews it and approves.'],
+    ['Logged','Inputs, output and approver are written to the record, with the time.'],
+    ['Rule sent','Lower the limit for shared logins. The recommendation goes back to Keel and into the rules.']];
+  var i=0,timer=0,user=false;
+  function show(n){i=n;li.forEach(function(e,k){e.classList.toggle('on',k===n);e.setAttribute('aria-current',k===n)});S.textContent=D[n][0];S.className=n>2?'ok':'';T.textContent=D[n][1]}
+  li.forEach(function(e,k){function pick(){user=true;clearInterval(timer);show(k)}
+    e.addEventListener('pointerenter',pick);e.addEventListener('click',pick);e.addEventListener('focus',pick)});
+  show(0);
+  seen(document.getElementById('method'),function(v){clearInterval(timer);if(v&&!user&&!still)timer=setInterval(function(){show((i+1)%6)},2800)});
+})();
+
+/* comparison */
+(function(){
+  var box=document.getElementById('vs');if(!box)return;
+  var b=$$('.vq button',box),p=$$('.vp',box),i=-1,timer=0,user=false,sx=0;
+  function show(n){i=(n+p.length)%p.length;p.forEach(function(e,k){e.classList.toggle('on',k===i)});b.forEach(function(e,k){e.setAttribute('aria-pressed',k===i)})}
+  function mine(n){user=true;clearInterval(timer);show(n)}
+  b.forEach(function(e,k){e.addEventListener('click',function(){mine(k)})});
+  box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  box.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)mine(i+(d<0?1:-1))},{passive:true});
+  box.classList.add('live');show(0);
+  seen(box,function(v){clearInterval(timer);if(v){show(i);if(!user&&!still)timer=setInterval(function(){show(i+1)},6000)}});
+})();
+
+/* four cards lean toward the pointer */
+if(!still)$$('#agents .ag').forEach(function(c){
+  function lean(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.setProperty('--rx',(-y*9)+'deg');c.style.setProperty('--ry',(x*11)+'deg');c.style.setProperty('--dx',(x*16)+'px');c.style.setProperty('--dy',(y*12)+'px');c.classList.add('tilt')}
+  function off(){c.classList.remove('tilt')}
+  c.addEventListener('pointermove',lean);c.addEventListener('pointerdown',lean);
+  c.addEventListener('pointerleave',off);c.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')off()});c.addEventListener('pointercancel',off)});
+/* on phones, the card you have swiped to grows its picture */
+if('IntersectionObserver' in window&&matchMedia('(max-width: 820px)').matches){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('near',e.intersectionRatio>.9)})},{threshold:[0,.9,1]});
+  $$('#agents .ag').forEach(function(c){io.observe(c)})}
 })();
 </script>
 </body>
