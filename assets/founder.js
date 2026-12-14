@@ -41,7 +41,7 @@
   ];
   for(var y=0;y<4;y++)for(var x=0;x<5;x++)G[4]+='<rect class="px" x="'+(14+x*14)+'" y="'+(9+y*14)+'" width="11" height="11" rx="2" style="animation-delay:'+(((x*7+y*3)%11)*.28)+'s"/>';
   $$('.wk').forEach(function(a,i){
-    var art=i===5?el('div','cv2','<img src="../assets/the-interrupted-cover.jpg" alt="" loading="lazy">'):null;
+    var cover=i===4?'pixelated-souls-cover.jpg':i===5?'the-interrupted-cover.jpg':null,art=cover?el('div','cv2','<img src="../assets/'+cover+'" alt="" loading="lazy">'):null;
     if(!art){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 96 72');s.setAttribute('class','g');s.setAttribute('aria-hidden','true');s.innerHTML=G[i];art=s}
     a.prepend(art);
     a.addEventListener('pointermove',function(e){var r=a.getBoundingClientRect();a.style.setProperty('--mx',(e.clientX-r.left)+'px');a.style.setProperty('--my',(e.clientY-r.top)+'px')});
