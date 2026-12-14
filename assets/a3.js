@@ -19,12 +19,9 @@ function readCols(){COL.ink=tok('--ink');COL.acc=tok('--acc');COL.mute=tok('--mu
 readCols();
 
 /* ---------- theme, nav, header, year ---------- */
-var tg=$('#tg');
-if(tg)tg.addEventListener('click',function(){
-  var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
-  root.setAttribute('data-theme',next);try{localStorage.setItem('antara-theme',next)}catch(e){}
-  readCols();window.dispatchEvent(new Event('antara-theme'));
-});
+var tg=$('#tg');if(tg)tg.remove();
+try{localStorage.removeItem('antara-theme')}catch(e){}
+root.removeAttribute('data-theme');readCols();
 var burger=$('#burger'),nav=$('#nav');
 if(burger&&nav){burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu')});
   $$('a',nav).forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')})})}
