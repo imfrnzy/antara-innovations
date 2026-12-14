@@ -633,3 +633,15 @@ button{font:inherit}
   body:has(#torch) .hd:not(.on) .nav{--paper:#06100E;--ink:#EEF4F1;--ink2:#C3D4CE;--line:#ffffff26;--line2:#ffffff17;--on:#EEF4F1;--onfg:#06100E}
   body:has(#beat) .hd:not(.on) .nav{--paper:#0B2F2A;--ink:#F1FBF7;--ink2:#CFE8DF;--line:#ffffff26;--line2:#ffffff17;--on:#F1FBF7;--onfg:#0B2F2A}
 }
+
+/* Compact hero – Use Cases page only */
+.hero.page.use-cases-hero {
+  min-height: 0;
+  height: auto;
+  padding-top: 150px;
+  padding-bottom: 48px;
+}
+
+.hero.page.use-cases-hero .eyebrow {
+  margin-bottom: 0;
+}
