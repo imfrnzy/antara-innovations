@@ -1,0 +1,88 @@
+/* Wellness page: the antara.icu night sky. Words are unchanged. */
+:root{--paper:#06071A;--paper2:#0B0C26;--card:#12132E;--ink:#F3F1FB;--ink2:#C4C1D8;--mute:#8E8BA8;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.07);--acc:#F2C879;--acc-t:#F2C879;--acc-soft:rgba(242,200,121,.12);--on:#F3F1FB;--onfg:#06071A;--fh:'Fraunces',Georgia,serif;color-scheme:dark}
+body{background:#06071A}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.aur{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 600px at 12% 8%,rgba(141,120,255,.22),transparent 62%),radial-gradient(800px 600px at 92% 30%,rgba(255,143,179,.11),transparent 60%),radial-gradient(900px 700px at 70% 100%,rgba(127,227,223,.11),transparent 60%)}
+main,.ft-w{position:relative;z-index:1}
+.ft-w{background:rgba(3,4,16,.7)}
+.h1,.h2{font-weight:300;letter-spacing:-.015em}
+.h1 em,.h2 em{font-style:italic;color:#F2C879}
+.h1{font-size:clamp(40px,5.6vw,78px);line-height:1.04}
+.btn.solid{background:linear-gradient(135deg,#FFDCA0,#F2C879);border-color:transparent;color:#2A1C04;box-shadow:0 10px 40px -10px rgba(242,200,121,.6)}
+.btn.ghost{border-color:var(--line);background:rgba(255,255,255,.05)}
+.hero .bgsvg,.hero .br .core,.hero .hand svg{display:none}
+
+/* hero: the app, inside the breathing rings */
+.hero.page{min-height:100svh;display:flex;align-items:center;padding:110px 0 56px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .h1,.hero .lede,.hero .eyebrow{max-width:min(620px,52%)}
+.hero .eyebrow{max-width:none}
+.hero .h1{max-width:min(660px,54vw)!important;text-wrap:balance}
+.hero .stores{margin-top:30px}
+.hero .br{width:min(46vw,620px);right:2vw}
+.hero .br .ring{stroke:url(#ag)}
+.hero .br .say{transform:none;place-items:end center;bottom:-6px;color:#F2C879}
+.dev{position:absolute;left:50%;top:50%;width:35%;transform:translate(-50%,-50%) perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .25s ease-out;pointer-events:auto}
+.scr{border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.2);background:#0B0C26;box-shadow:0 40px 110px -20px rgba(141,120,255,.65),0 0 90px -20px rgba(242,200,121,.35)}
+.scr img{width:100%;height:auto;display:block}
+.dev .scr{animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -12px}}
+
+/* the idea: four real screens, fanned like a hand of cards */
+#idea{padding-bottom:40px}
+#idea .two{display:block;text-align:center}
+#idea .eyebrow{justify-content:center}
+#idea .h2{margin:16px auto 0}
+#idea .prose2{max-width:40em;margin:18px auto 0;display:grid;gap:10px;color:var(--ink2)}
+.fan{position:relative;height:clamp(300px,42vw,500px);margin-top:36px}
+.fan button{position:absolute;left:50%;top:14px;width:clamp(124px,17vw,205px);padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 130%;transform:translateX(-50%) rotate(0);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .4s;filter:brightness(.75)}
+.fan.open button{transform:translateX(calc(-50% + var(--x))) rotate(var(--r))}
+.fan button.top{z-index:3;filter:none}
+.fan.open button.top{transform:translateX(calc(-50% + var(--x))) rotate(var(--r)) translateY(-18px) scale(1.07)}
+.fan .scr{aspect-ratio:623/1260}
+.fan .scr img{height:100%;object-fit:cover;object-position:top}
+
+/* product: the inner sky */
+#get{padding-top:40px!important}
+#get .wrap{position:relative;text-align:center}
+#get .sec-head{display:block;margin:0 auto}
+#get .eyebrow{justify-content:center}
+#get .h2,#get .lede{margin-left:auto;margin-right:auto}
+#get .h2{margin-top:14px}#get .lede{margin-top:14px}
+#get .stores{justify-content:center;position:relative;z-index:2}
+.cons{display:block;width:100%;max-width:760px;height:170px;margin:0 auto 26px}
+.cons path{fill:none;stroke:rgba(242,200,121,.45);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3s ease}
+.cons.go path{stroke-dashoffset:0}
+.cons circle{fill:#F2C879;animation:tw 4s ease-in-out infinite}
+.cons circle.h{fill:#F2C879;opacity:.13;animation:none}
+@keyframes tw{50%{opacity:.35}}
+.end{text-align:center;border-top:1px solid var(--line);padding:clamp(80px,9vw,130px) 0}
+.end .h2{margin:0 auto 34px;font-size:clamp(34px,5vw,70px);line-height:1.06}
+.end .row{justify-content:center}
+.lamp{width:84px;height:84px;border-radius:22px;margin:0 auto 30px;box-shadow:0 0 70px 6px rgba(242,200,121,.35);animation:glow 8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 110px 18px rgba(141,120,255,.4)}}
+
+@media(max-width:860px){
+ .hero.page{min-height:0;display:block;padding:100px 0 40px}
+ .hero .h1{max-width:12em!important}.hero .lede{max-width:36em}
+ .hero .br{position:relative;top:auto;right:auto;transform:none;width:min(86vw,400px);margin:30px auto 0}
+ .hero .br .say{bottom:-18px}
+ .dev{width:42%}
+}
+@media(prefers-reduced-motion:reduce){.dev .scr,.cons circle,.lamp{animation:none}.fan button,.cons path{transition:none}}
+
+#hero.hero .br{right:6vw;width:min(40vw,540px);opacity:1}
+#hero.hero.page{min-height:min(100svh,800px)}
+#hero .br .say{bottom:-46px}
+#hero .dev{width:38%}
+#hero .dev img{aspect-ratio:563/1108;object-fit:cover;object-position:top}
+#idea .fan{margin-top:64px}
+#idea{overflow:hidden}
+.fan img[src$="elevate.webp"]{object-position:100% 0}
+@media(max-width:860px){
+ #hero.hero.page{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+ #hero.hero .br{order:2;position:relative;top:auto;right:auto;transform:none;width:min(78vw,380px);margin:44px auto 40px}
+ #hero .dev{width:46%}
+}
+#hero.hero::after{display:none}
+@media(max-width:1020px){#hero .br .say{display:grid}}
