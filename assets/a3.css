@@ -625,3 +625,11 @@ button{font:inherit}
 
 /* very narrow phones (e.g. Galaxy Fold 280px): stack the 5 awareness cells so the big numbers do not push the page sideways */
 @media(max-width:380px){.aware{grid-template-columns:1fr}}
+
+/* phone menu takes the colour of the page it opens on */
+@media (max-width:820px){
+  .hd:not(.on) .nav{--line:rgba(15,28,25,.17);--line2:rgba(15,28,25,.08)}
+  body:has(#orbit) .hd:not(.on) .nav{--paper:#F7F0E4}
+  body:has(#torch) .hd:not(.on) .nav{--paper:#06100E;--ink:#EEF4F1;--ink2:#C3D4CE;--line:#ffffff26;--line2:#ffffff17;--on:#EEF4F1;--onfg:#06100E}
+  body:has(#beat) .hd:not(.on) .nav{--paper:#0B2F2A;--ink:#F1FBF7;--ink2:#CFE8DF;--line:#ffffff26;--line2:#ffffff17;--on:#F1FBF7;--onfg:#0B2F2A}
+}
