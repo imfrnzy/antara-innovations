@@ -123,15 +123,21 @@ if(field){
   document.addEventListener('visibilitychange',function(){document.hidden?field.stop():field.start()});
 }
 
-/* ---------- awaken chart draws itself ---------- */
+/* ---------- awaken chart draws itself, every time it comes into view ---------- */
 (function(){
   var svg=$('#chart');if(!svg)return;var fig=svg.parentNode,ch=$('#ch'),dt=$('#cd'),L=ch.getTotalLength();
   if(reduce||!('IntersectionObserver' in window))return;
-  fig.style.setProperty('--m',0);fig.style.setProperty('--h',0);dt.setAttribute('cx',0);dt.setAttribute('cy',312);
-  var seen=false;new IntersectionObserver(function(es,o){if(!es[0].isIntersecting||seen)return;seen=true;o.disconnect();var t0=performance.now();
-    (function step(now){var m=clamp((now-t0)/1900),h=clamp((now-t0-700)/2600);m=smooth(m);h=smooth(h);
+  var raf=0,on=false;
+  function reset(){fig.style.setProperty('--m',0);fig.style.setProperty('--h',0);dt.setAttribute('cx',0);dt.setAttribute('cy',312)}
+  function play(){cancelAnimationFrame(raf);reset();var t0=performance.now();
+    (function step(now){var m=smooth(clamp((now-t0)/1900)),h=smooth(clamp((now-t0-700)/2600));
       fig.style.setProperty('--m',m);fig.style.setProperty('--h',h);var pt=ch.getPointAtLength(L*h);dt.setAttribute('cx',pt.x);dt.setAttribute('cy',pt.y);
-      if(m<1||h<1)requestAnimationFrame(step)})(t0)},{threshold:.35}).observe(svg);
+      if(m<1||h<1)raf=requestAnimationFrame(step)})(t0)}
+  reset();
+  new IntersectionObserver(function(es){var r=es[es.length-1].intersectionRatio;
+    if(r>=.35){if(!on){on=true;play()}}
+    else if(r===0){on=false;cancelAnimationFrame(raf);reset()}
+  },{threshold:[0,.35]}).observe(svg);
 })();
 
 /* ---------- evidence: odometer digits, and the panel that grows into place ---------- */
