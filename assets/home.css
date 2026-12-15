@@ -7,7 +7,9 @@
 :root[data-theme="dark"] #hero .h1 em{background-image:linear-gradient(100deg,#FFB03A,#FFD99A 55%,#FF9457)}
 
 /* four doors as four wide lines that open up, not four cards */
-#doors.sec,#awaken.sec{padding:clamp(56px,6vw,88px) 0!important}
+#doors.sec{
+  padding-top:clamp(32px,4vw,52px)!important;
+}
 #doors .sec-head{margin-bottom:34px}
 #doors .h2,#awaken .h2,#results .h2{font-size:clamp(30px,3.4vw,46px);max-width:none}
 #doors .h2 em,#results .h2 em,#awaken .h2 em{display:block}
