@@ -101,7 +101,7 @@ button{font:inherit}
 .h1{font:500 clamp(40px,6.2vw,92px)/.98 var(--fh);letter-spacing:-.04em;max-width:11.5em;text-wrap:balance}
 .h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
 .h1 .l>span{display:block}
-.hero .lede{margin:28px 0 34px}
+.hero .lede{margin:22px 0 26px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .facts{display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap;margin-top:52px;padding-top:22px;border-top:1px solid var(--line);max-width:640px}
 .facts li{font:500 12px/1.4 var(--fm);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);display:flex;gap:9px;align-items:center}
