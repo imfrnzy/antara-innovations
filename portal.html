@@ -149,8 +149,7 @@ pre{background:var(--nav);color:#E8F0FA;padding:12px 14px;border-radius:8px;over
     })
   };
   document.addEventListener('DOMContentLoaded', function () {
-    var OK_EMAIL = 'report@antara-innovations.com', OK_HASH = 'Reports2027:
-0fe00193109c9bed93c80ea92de96506c8c32377adae45cd0e488dbfacb4227c';
+    var OK_EMAIL = 'report@antara-innovations.com', OK_HASH = '0fe00193109c9bed93c80ea92de96506c8c32377adae45cd0e488dbfacb4227c';
     function sha(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2) }).join('') }) }
     var signed = false; try { signed = sessionStorage.getItem('demo-in') === '1' } catch (e) { }
     if (!signed) {
