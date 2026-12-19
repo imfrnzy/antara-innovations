@@ -223,13 +223,7 @@ if(field){
   var sheet=document.createElement('div');sheet.className='sheet';
   main.insertBefore(sheet,hero.nextSibling);rest.forEach(function(e){sheet.appendChild(e)});
   hero.classList.add('pin');
-  var stk=[].slice.call(sheet.children).filter(function(e){return !/^(SCRIPT|STYLE|TEMPLATE|LINK)$/.test(e.tagName)});
-  stk.forEach(function(e,i){
-    e.classList.add('stk');e.style.zIndex=i+1;
-    if(i>0)e.classList.add('stk-up');
-    var bg=getComputedStyle(e).backgroundColor;
-    if(bg==='rgba(0, 0, 0, 0)'||bg==='transparent')e.classList.add('stk-bg');
-  });
+  var stk=[];
   var mq=matchMedia('(prefers-reduced-motion: reduce)'),H=0;
   function fit(){
     if(mq.matches){stk.forEach(function(e){e.style.top=''});hero.style.top='';hero.classList.remove('pin');document.documentElement.classList.remove('slides');return}
