@@ -217,7 +217,7 @@ if(field){
 /* slide-over: the opening banner stays put and the page slides up over it, like a sheet. Opt in with data-slide on body. */
 (function(){
   var main=$('#main');if(!main||!document.body.hasAttribute('data-slide'))return;
-  var hero=main.firstElementChild;if(!hero||hero.tagName!=='SECTION')return;
+  var hero=main.firstElementChild;while(hero&&hero.tagName!=='SECTION'&&hero.tagName!=='SVG'&&hero.tagName.toLowerCase()!=='svg')hero=hero.nextElementSibling;while(hero&&hero.tagName.toLowerCase()==='svg')hero=hero.nextElementSibling;if(!hero||hero.tagName!=='SECTION')return;
   var rest=[];for(var n=hero.nextElementSibling;n;n=n.nextElementSibling)rest.push(n);
   if(!rest.length)return;
   var sheet=document.createElement('div');sheet.className='sheet';
@@ -226,8 +226,9 @@ if(field){
   var mq=matchMedia('(prefers-reduced-motion: reduce)'),H=0;
   function fit(){
     if(mq.matches){hero.style.top='';hero.classList.remove('pin');document.documentElement.classList.remove('slides');return}
-    hero.classList.add('pin');document.documentElement.classList.add('slides');
-    H=hero.offsetHeight;hero.style.top=(H>innerHeight?innerHeight-H:0)+'px';
+    H=hero.offsetHeight;
+    if(H>innerHeight*1.12){hero.style.top='';hero.classList.remove('pin');hero.style.removeProperty('--hp');return}
+    hero.classList.add('pin');document.documentElement.classList.add('slides');hero.style.top=(H>innerHeight?innerHeight-H:0)+'px';
   }
   var tick=false;
   function fade(){
