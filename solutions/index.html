@@ -88,8 +88,8 @@
 @media(max-width:1020px){.six{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){
   #hero.hero.page{padding-bottom:230px}#torch{top:auto;bottom:0;height:230px}#hero .facts{display:none}
-  #agents .agents{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}
-  #agents .ag{flex:0 0 78%;scroll-snap-align:start;padding:18px}#agents .ag .fig{display:block;max-height:130px;margin:8px auto 0}
+  #agents .agents{display:grid;grid-template-columns:1fr;gap:14px}
+  #agents .ag{padding:20px}#agents .ag .fig{display:block;max-height:130px;margin:8px auto 0}
   #agents .ag:hover,.js #agents .ag.rv.in:hover{transform:none}
   .six{grid-template-columns:1fr 1fr}.six li{padding:11px}.six span{display:none}
   #instruments .ins{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0}
