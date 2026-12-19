@@ -41,7 +41,7 @@
 .venn .lens{fill:var(--acc);stroke:none;opacity:.05;transform:translateX(46px)}
 .venn .d{transform-origin:160px 90px;transform:scale(0);opacity:0}
 .venn.join .a{transform:none}
-.venn.join .b{transform:none}
+.venn.join .b{transform:none;transition-delay:.08s}
 .venn.join .lens{opacity:.55;transform:none}
 .venn.join .d{transform:scale(1);opacity:1;transition-delay:.9s}
 @media(prefers-reduced-motion:reduce){.venn .a,.venn .b,.venn .lens,.venn .d{transition:none}}
@@ -60,7 +60,7 @@
 #work{padding-top:clamp(70px,9vw,120px)!important}
 .works{grid-template-columns:repeat(6,1fr);gap:16px;border:0}
 .wk{--mx:50%;--my:50%;grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:28px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(300px circle at var(--mx) var(--my),var(--acc-soft),transparent 65%),var(--card);overflow:hidden;transition:border-color .3s,transform .3s var(--ease),opacity .9s var(--ease)}
-.wk:hover{padding-left:28px;transform:translateY(-6px);border-color:var(--acc)}
+.wk:hover{transform:translateY(-6px);border-color:var(--acc)}
 .wk::after{display:none}
 .works:hover .wk:not(:hover)>*{opacity:1}
 .wk:nth-child(4),.wk:nth-child(7){grid-column:span 6;flex-direction:row;align-items:center;gap:28px}
