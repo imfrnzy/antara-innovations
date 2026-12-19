@@ -40,6 +40,6 @@ if(hero&&old){old.parentNode.removeChild(old);
     return ph?{x:W*.5,y:H-125,wx:W*.1,wy:14,gap:30,fade:function(px,py,W,H){return Math.max(.08,Math.min(1,(py-H*.62)/(H*.14)))}}
       :{x:W*.76,y:H*.5,wx:W*.04,wy:H*.07,gap:Math.max(40,H/15),fade:function(px,py,W){return Math.max(.07,Math.min(1,(px-W*.44)/(W*.16)))}}})}
 
-var end=document.querySelector('#main>.end');
+var end=document.querySelector('#main .end');
 if(end)orbit(end,canvas(end),function(W,H){return{x:W*.5,y:H*1.02,wx:W*.12,wy:10,gap:44,fade:function(px,py,W,H){return Math.max(.12,Math.min(1,Math.abs(px-W*.5)/(W*.36)))}}});
 })();

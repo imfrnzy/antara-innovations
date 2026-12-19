@@ -20,7 +20,7 @@
 .phone-col details{font-size:13px;color:var(--ink2)}.phone-col summary{cursor:pointer;color:#6FE3C1}
 .phone-col .prose2 p{font-size:13px;line-height:1.5;margin:8px 0 0;color:var(--ink2)}
 /* below the top: no boxes, pictures first */
-#main>.sec{padding:26px 0!important}
+#main .sec{padding:26px 0!important}
 #main .h2{font-size:clamp(24px,2.4vw,34px);line-height:1.1}
 #main .sec-head{margin-bottom:14px;gap:6px}
 #main .sec-head .lede{font-size:15.5px;margin:0}
