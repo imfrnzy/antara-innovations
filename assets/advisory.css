@@ -49,7 +49,7 @@
 .a-card.c1 p:last-child{color:color-mix(in srgb,var(--onfg) 82%,transparent)}
 .a-card.c2{background:color-mix(in srgb,var(--acc) 22%,var(--paper));color:var(--ink)}
 .a-card.c2 p:last-child{color:var(--ink2)}
-.a-card.c3{background:color-mix(in srgb,var(--ink) 14%,var(--paper2));color:var(--ink)}
+.a-card.c3{background:color-mix(in srgb,var(--ink) 9%,var(--paper));color:var(--ink)}
 .a-card.c3 p:last-child{color:var(--ink2)}
 
 /* the three-way view */
@@ -151,7 +151,7 @@ html{scroll-padding-top:88px}
 .adv-sec .cards4 .a-card h3{font-size:clamp(22px,2vw,28px);line-height:1.12;margin-bottom:14px}
 .cards4 .a-card p:last-child{font-size:15.5px;line-height:1.55;margin-top:0;padding-top:0}
 @media(min-width:1001px){.adv-sec .cards4 .a-card h3{min-height:3.4em}}
-.a-card.c4{background:color-mix(in srgb,#0E6E5C 18%,var(--paper));color:var(--ink)}
+.a-card.c4{background:color-mix(in srgb,var(--acc) 9%,var(--paper));color:var(--ink)}
 .a-card.c4 p:last-child{color:var(--ink2)}
 .a-more{display:inline-block;margin-top:10px;margin-right:14px;font-weight:600;border-bottom:1px solid currentColor}
 @media(max-width:1000px){.cards4{grid-template-columns:1fr 1fr}}
