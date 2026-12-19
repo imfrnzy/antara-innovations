@@ -158,3 +158,15 @@
 
 .wk:nth-child(5) .cv2::after{display:none}
 .wk:nth-child(5) .cv2 img{object-position:top}
+
+/* perspective: two columns on wide screens, calm fade instead of a wipe that can cut words */
+#perspective .writ p{clip-path:none;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease}
+#perspective .writ.in p{opacity:1;transform:none}
+#perspective .writ p:nth-child(2){transition-delay:.25s}#perspective .writ p:nth-child(3){transition-delay:.5s}
+@media(min-width:1000px){
+  #perspective .wrap{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+  #perspective .writ{margin-top:0}
+  #perspective .writ p{font-size:clamp(30px,3.2vw,46px)}
+  #perspective .writ p:nth-child(2){margin-left:4%}#perspective .writ p:nth-child(3){margin-left:8%}
+}
+@media(prefers-reduced-motion:reduce){#perspective .writ p{opacity:1;transform:none;transition:none}}

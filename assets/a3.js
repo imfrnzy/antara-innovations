@@ -24,7 +24,8 @@ try{localStorage.removeItem('antara-theme')}catch(e){}
 root.removeAttribute('data-theme');readCols();
 var burger=$('#burger'),nav=$('#nav');
 if(burger&&nav){burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu')});
-  $$('a',nav).forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')})})}
+  $$('a',nav).forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu');burger.focus()}})}
 var hd=$('#hd');function hs(){if(hd)hd.classList.toggle('on',window.scrollY>24)}
 window.addEventListener('scroll',hs,{passive:true});hs();
 var yr=$('#yr');if(yr)yr.textContent=new Date().getFullYear();
