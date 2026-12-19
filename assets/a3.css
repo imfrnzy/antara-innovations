@@ -660,3 +660,12 @@ button{font:inherit}
 .cc p{margin:10px 0 0;color:var(--ink2)}
 .cc p.eyebrow{margin:0 0 14px;color:var(--acc-t)}
 @media(max-width:800px){.cc3{grid-template-columns:1fr}}
+
+/* slide-over scroll (Klarus style): banner pinned, page slides up over it */
+.pin,.hero.page.pin{position:sticky;top:0;z-index:0}
+.pin>.wrap{transform:translateY(calc(var(--hp,0)*46px));opacity:calc(1 - var(--hp,0)*.6);will-change:transform,opacity}
+.sheet{position:relative;z-index:1;background:var(--paper);border-radius:32px 32px 0 0;box-shadow:0 -26px 60px -34px rgba(15,28,25,.45)}
+@media(max-width:620px){.sheet{border-radius:24px 24px 0 0}}
+@media(prefers-reduced-motion:reduce){.pin,.hero.page.pin{position:static}.pin>.wrap{transform:none;opacity:1}.sheet{border-radius:0;box-shadow:none}}
+.sheet>.sec:first-child,.sheet>.adv-sec:first-child{padding-top:clamp(36px,5vw,64px)!important}
+html{scroll-padding-top:88px}

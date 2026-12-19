@@ -128,12 +128,7 @@ body.adv .panel.cta-panel h2{font-size:clamp(34px,5vw,68px);margin-bottom:18px}
 }
 
 
-/* stacked scroll: each section slides up over the one before it */
 html{scroll-padding-top:88px}
-body.adv main>section{background:var(--paper)}
-body.adv main>section:nth-of-type(even){background:var(--paper2)}
-body.adv main>section.stk{position:sticky;border-radius:32px 32px 0 0;box-shadow:0 -22px 50px -30px rgba(15,28,25,.4)}
-body.adv main>section.adv-hero.stk{border-radius:0;box-shadow:none}
 body.adv .ft-w{position:relative;z-index:2}
 
 /* life: small, quick, calm */

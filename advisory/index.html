@@ -23,7 +23,7 @@
 (function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('antara-theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();
 </script>
 </head>
-<body class="adv">
+<body class="adv" data-slide>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd" id="hd">
   <div class="in">
@@ -62,7 +62,7 @@
       <div>
         <p class="a-tag">Who we are</p>
         <h2>Independent advice from people who have done the job.</h2>
-        <p>Antara is a small advisory practice led by Abhinav Gaurav. Twenty years in technology and transformation, starting as a software engineer and ethical hacker and moving through consulting, delivery and then running technology, security and transformation functions inside large firms.</p>
+        <p>Antara is an advisory practice led by Abhinav Gaurav. Twenty years in technology and transformation, starting as a software engineer and ethical hacker and moving through consulting, delivery and then running technology, security and transformation functions inside large firms.</p>
         <p>We have worked in the UK, Switzerland, India and the US, and with clients in most of the sectors you would name. We don&rsquo;t sell software and we don&rsquo;t resell anyone else&rsquo;s. You get our view, and it is the same view whether or not you hire us for the next stage.</p>
         <a class="btn" href="../contact/">Let&rsquo;s talk <span class="ar">&rarr;</span></a>
       </div>
@@ -195,7 +195,7 @@
         <h2>The person you meet is the person who does the work.</h2>
         <p>No pyramid of juniors behind the partner. We bring in specialists when a job needs them, and tell you when we have.</p>
         <p>We would rather tell you something awkward in week one than in month six. Sometimes the right answer is to do less, or to stop.</p>
-        <p>Engagements are short and scoped. A first conversation costs nothing.</p>
+        <p>Engagements are scoped before they start, so you know what you are getting.</p>
         <a class="btn" href="../contact/">Let&rsquo;s talk <span class="ar">&rarr;</span></a>
       </div>
     </div>
@@ -282,24 +282,8 @@ q('.adv-hero .lede,.adv-hero .cta,.a-facts>div,.a-card,.steps>div,.acc details')
 (function(){var t=[].slice.call(document.querySelectorAll('.tabs [role=tab]')),p=[].slice.call(document.querySelectorAll('.tp'));
 function show(i){t.forEach(function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;p[k].hidden=k!==i});}
 show(0);
-t.forEach(function(b,i){b.addEventListener('click',function(){show(i)});b.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;if(n>=0&&n<t.length){show(n);t[n].focus()}})});})();
+t.forEach(function(b,i){b.addEventListener('click',function(){show(i)});b.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?t.length-1:-1;if(n>=0)e.preventDefault();if(n>=0&&n<t.length){show(n);t[n].focus()}})});})();
 
-(function(){
-var secs=[].slice.call(document.querySelectorAll('main>section'));
-var mq=window.matchMedia('(prefers-reduced-motion:reduce)');
-function fit(){
-  secs.forEach(function(el){
-    if(mq.matches){el.style.top='';el.classList.remove('stk');return}
-    el.classList.add('stk');
-    var h=el.offsetHeight,vh=window.innerHeight;
-    el.style.top=(h>vh?vh-h:0)+'px';
-  });
-}
-fit();
-window.addEventListener('resize',fit);
-window.addEventListener('load',fit);
-if(window.ResizeObserver){var ro=new ResizeObserver(fit);secs.forEach(function(e){ro.observe(e)})}
-})();
 </script>
 </body>
 </html>

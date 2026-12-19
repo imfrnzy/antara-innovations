@@ -14,7 +14,7 @@ function orbit(sec,cv,place){
     if(ms-last>2500){tx=p.x+Math.cos(t*.35)*p.wx;ty=p.y+Math.sin(t*.5)*p.wy}
     x.clearRect(0,0,W,H);
     var c=R[0];if(!c)return;
-    var g=x.createRadialGradient(c.x,c.y,0,c.x,c.y,gap*6);g.addColorStop(0,'rgba('+glow+',.30)');g.addColorStop(1,'rgba('+glow+',0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    var g=x.createRadialGradient(c.x,c.y,0,c.x,c.y,gap*6);if(glow.trim()){g.addColorStop(0,'rgba('+glow+',.30)');g.addColorStop(1,'rgba('+glow+',0)');}x.fillStyle=g;x.fillRect(0,0,W,H);
     var wave=((t%3.4)/3.4)*gap*11,breath=1+Math.sin(t*.8)*.035;
     R.forEach(function(ring,i){
       ring.x+=(tx-ring.x)*ring.ease;ring.y+=(ty-ring.y)*ring.ease;
