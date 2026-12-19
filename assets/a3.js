@@ -213,4 +213,32 @@ if(field){
   window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);
   measure();cur=target;paint(cur);
 })();
+
+/* slide-over: the opening banner stays put and the page slides up over it, like a sheet. Opt in with data-slide on body. */
+(function(){
+  var main=$('#main');if(!main||!document.body.hasAttribute('data-slide'))return;
+  var hero=main.firstElementChild;while(hero&&hero.tagName!=='SECTION'&&hero.tagName!=='SVG'&&hero.tagName.toLowerCase()!=='svg')hero=hero.nextElementSibling;while(hero&&hero.tagName.toLowerCase()==='svg')hero=hero.nextElementSibling;if(!hero||hero.tagName!=='SECTION')return;
+  var rest=[];for(var n=hero.nextElementSibling;n;n=n.nextElementSibling)rest.push(n);
+  if(!rest.length)return;
+  var sheet=document.createElement('div');sheet.className='sheet';
+  main.insertBefore(sheet,hero.nextSibling);rest.forEach(function(e){sheet.appendChild(e)});
+  hero.classList.add('pin');
+  var mq=matchMedia('(prefers-reduced-motion: reduce)'),H=0;
+  function fit(){
+    if(mq.matches){hero.style.top='';hero.classList.remove('pin');document.documentElement.classList.remove('slides');return}
+    H=hero.offsetHeight;
+    if(H>innerHeight*1.12){hero.style.top='';hero.classList.remove('pin');hero.style.removeProperty('--hp');return}
+    hero.classList.add('pin');document.documentElement.classList.add('slides');hero.style.top=(H>innerHeight?innerHeight-H:0)+'px';
+  }
+  var tick=false;
+  function fade(){
+    tick=false;if(mq.matches)return;
+    var p=clamp(scrollY/Math.max(H,1),0,1);
+    hero.style.setProperty('--hp',p.toFixed(3));
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(fade)}},{passive:true});
+  addEventListener('resize',fit);addEventListener('load',fit);
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(hero);
+  fit();fade();
+})();
 })();
