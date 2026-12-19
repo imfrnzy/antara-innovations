@@ -21,6 +21,7 @@ function scanStart(){
   var DUR=16000,t0=performance.now(),LN=[[600,'connect','identity, finance, cloud: read-only',''],[2600,'discover','61 AI tools found. 38 are on the approved list.',''],[5200,'trace','complaint triage reads customer data and decides who escalates',''],[7600,'score','regulation high, data high, reversibility low. Overall: high.','bad'],[10000,'compare','leadership believes 38 tools. Records show 61.','bad'],[12500,'propose','owner and approval gate. Waiting for a named person.','']],shown=-1,lg=document.getElementById('lg');
   function say(i){if(i<=shown)return;shown=i;var l=LN[i],p=document.createElement('p');p.innerHTML='<b>'+l[1]+'</b><span class="'+l[3]+'">'+l[2]+'</span>';lg.appendChild(p);while(lg.children.length>3)lg.removeChild(lg.firstChild)}
   function fr(now){
+    if(document.hidden||scrollY>cv.offsetHeight+cv.offsetTop+120){RAF=requestAnimationFrame(fr);return}
     var t=(now-t0)%DUR; if(t<80&&shown>=0){shown=-1;lg.innerHTML=''} LN.forEach(function(l,i){if(t>=l[0])say(i)});
     var k=cv.width/W; ctx.setTransform(k,0,0,k,0,0); ctx.clearRect(0,0,W,H);
     [90,170,250].forEach(function(rr,i){ctx.strokeStyle='rgba(255,176,58,'+(.12-i*.03)+')';ctx.setLineDash([2,7]);ctx.beginPath();ctx.ellipse(cx,cy,rr*1.45,rr*.92,0,0,7);ctx.stroke()});ctx.setLineDash([]);

@@ -62,7 +62,7 @@
     var lo=0,hi=L;for(var k=0;k<18;k++){var m=(lo+hi)/2;if(fg.getPointAtLength(m).y<target)lo=m;else hi=m}
     var at=still||target>=end?L:(target<=y0?0:lo);fg.style.strokeDashoffset=L-at;var p=fg.getPointAtLength(at);tip.setAttribute('cx',p.x);tip.setAttribute('cy',p.y);
     var v=venn.getBoundingClientRect();
-    if(still||v.top<innerHeight*.78)venn.classList.add('join');else if(v.top>innerHeight*.98)venn.classList.remove('join')}
+    if(still||v.top<innerHeight*.66)venn.classList.add('join');else if(v.top>innerHeight*.92)venn.classList.remove('join')}
   var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;move()})}},{passive:true});
   var lw=innerWidth;addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;size();lay()}});
   size();draw();lay();

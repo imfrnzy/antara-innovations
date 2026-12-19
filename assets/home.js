@@ -30,7 +30,9 @@ function orbit(sec,cv,place){
   size();var w=W,h=H;addEventListener('resize',function(){if(cv.clientWidth!==w||Math.abs(cv.clientHeight-h)>80){size();w=W;h=H;if(still)frame(0)}});
   new MutationObserver(function(){if(still)frame(0)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   function go(v){cancelAnimationFrame(raf);on=v;if(v)raf=requestAnimationFrame(frame)}
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){go(e[0].isIntersecting)}).observe(sec);else go(true);
+  var vis=true,cov=false;function upd(){var want=vis&&!cov;if(want!==on)go(want)}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;upd()}).observe(sec);else go(true);
+  addEventListener('scroll',function(){var c=scrollY>sec.offsetHeight+80;if(c!==cov){cov=c;upd()}},{passive:true});
 }
 function canvas(sec,id){var c=document.createElement('canvas');if(id)c.id=id;else c.className='ring-cv';c.setAttribute('aria-hidden','true');sec.insertBefore(c,sec.firstChild);return c}
 

@@ -4,7 +4,7 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 /* reveal for page-specific elements */
 var els=[].slice.call(document.querySelectorAll('.writ,.quote,.aw'));
 if('IntersectionObserver' in window&&!reduce){
-  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35});
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
   els.forEach(function(e){io.observe(e)});
 }else els.forEach(function(e){e.classList.add('in')});
 /* Pulse day: progress rail + beat per row */
