@@ -671,9 +671,4 @@ button{font:inherit}
 html{scroll-padding-top:88px}
 body[data-slide] #main{overflow:visible!important;overflow-x:clip!important}
 
-/* each section slides up over the one before it */
-.sheet>.stk{position:sticky;top:0}
-.sheet>.stk-bg{background:var(--paper)}
-.sheet>.stk-up{border-radius:28px 28px 0 0;box-shadow:0 -22px 50px -34px rgba(15,28,25,.38)}
-@media(max-width:620px){.sheet>.stk-up{border-radius:22px 22px 0 0}}
-@media(prefers-reduced-motion:reduce){.sheet>.stk{position:relative}.sheet>.stk-up{border-radius:0;box-shadow:none}}
+/* only the top frame slides over; the rest scrolls normally */
