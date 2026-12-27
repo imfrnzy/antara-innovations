@@ -13,6 +13,7 @@ var grid=make('div','ph-grid'),left=make('div','',grid),right=make('div','phone-
 while(wrap.firstChild)left.appendChild(wrap.firstChild);wrap.appendChild(grid);
 var h1=q('.h1',left),get=q('#get'),stores=get&&q('.stores',get),price=get&&q('.prose2 p',get);
 if(stores){var after=h1.nextSibling;left.insertBefore(stores,after);if(price){price.className='price';left.insertBefore(price,after)}
+  var qr=get&&q('.qr',get);if(qr)left.insertBefore(qr,after);
   var gb=q('a[href="#get"]',left);if(gb)gb.remove();get.id='';stores.id='get';
   var head=q('.two>div',get);if(head)head.remove();var t=q('.wrap',get);if(t)t.classList.remove('two')}
 var tag=left.lastElementChild;if(tag&&tag.tagName==='P'){tag.removeAttribute('style');tag.className='tag'}
