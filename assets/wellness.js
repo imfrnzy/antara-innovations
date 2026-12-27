@@ -21,7 +21,8 @@
   /* hero: store buttons at the top, the app inside the breathing rings */
   var hero=$('#hero'),stores=$('#get .stores'),cta=hero.querySelector('.cta');
   if(stores&&cta){var web=stores.querySelector('a.btn');var top=el('div','stores rv');top.style.setProperty('--d','520ms');
-    stores.querySelectorAll('a:not(.btn)').forEach(function(a){top.appendChild(a)});cta.replaceWith(top);if(web)stores.className='stores rv'}
+    stores.querySelectorAll('a:not(.btn)').forEach(function(a){top.appendChild(a)});cta.replaceWith(top);if(web)stores.className='stores rv';
+    var qr=$('#get .qr');if(qr){qr.style.setProperty('--d','600ms');top.after(qr)}}
   var br=hero.querySelector('.br');
   br.removeAttribute('aria-hidden');
   br.querySelector('svg').insertAdjacentHTML('afterbegin','<defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2C879"/><stop offset="1" stop-color="#8D78FF"/></linearGradient></defs>');

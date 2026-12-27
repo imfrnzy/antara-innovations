@@ -22,6 +22,15 @@
 <script>
 (function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('antara-theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();
 </script>
+<style>
+.qr{display:none}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  .qr{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:18px;max-width:420px}
+  .qr p{flex:0 0 100%;margin:0}
+  .qr figure{margin:0;text-align:center;font-size:14px}
+  .qr img{display:block;border-radius:12px;background:#fff}
+}
+</style>
 </head>
 <body data-slide>
 <a class="skip" href="#main">Skip to content</a>
@@ -75,6 +84,11 @@
     <a href="https://play.google.com/store/apps/details?id=com.antara.health" target="_blank" rel="noopener"><img src="../assets/google-play-badge.png" alt="Get it on Google Play"></a>
     <a class="btn ghost" href="https://antara.icu" target="_blank" rel="noopener">Visit antara.icu <span class="ar">&nearr;</span></a>
   </div>
+  <div class="qr rv">
+    <p><b>On a computer?</b> Point your phone camera at a code to get Antara.</p>
+    <figure><img src="antara-qr-iphone.svg" width="132" height="132" alt="QR code for Antara Wellness on the App Store"><figcaption>iPhone</figcaption></figure>
+    <figure><img src="antara-qr-android.svg" width="132" height="132" alt="QR code for Antara Wellness on Google Play"><figcaption>Android</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="end"><div class="wrap"><h2 class="h2 rv">Want it for your organisation or clinic? <em>Talk to us.</em></h2><div class="row rv"><a class="btn solid" href="../contact/#book">Let&rsquo;s talk <span class="ar">&rarr;</span></a></div></div></section>
@@ -93,7 +107,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/wellness.js"></script>
+<script src="../assets/wellness.js?v=2"></script>
 <script src="../assets/a3.js"></script>
 <script src="../assets/a3b.js"></script>
 </body>
